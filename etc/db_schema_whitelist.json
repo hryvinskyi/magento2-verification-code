@@ -1,0 +1,26 @@
+{
+    "hryvinskyi_verification_code": {
+        "column": {
+            "code_id": true,
+            "challenge_id": true,
+            "purpose": true,
+            "subject": true,
+            "code_hash": true,
+            "token_hash": true,
+            "attempts": true,
+            "max_attempts": true,
+            "expires_at": true,
+            "consumed_at": true,
+            "created_at": true
+        },
+        "index": {
+            "HRYVINSKYI_VERIFICATION_CODE_PURPOSE_SUBJECT": true,
+            "HRYVINSKYI_VERIFICATION_CODE_EXPIRES_AT": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "HRYVINSKYI_VERIFICATION_CODE_CHALLENGE_ID": true,
+            "HRYVINSKYI_VERIFICATION_CODE_TOKEN_HASH": true
+        }
+    }
+}

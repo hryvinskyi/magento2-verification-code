@@ -1,0 +1,48 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright (c) 2026. Volodymyr Hryvinskyi. All rights reserved.
+ * Author: Volodymyr Hryvinskyi <volodymyr@hryvinskyi.com>
+ * GitHub: https://github.com/hryvinskyi
+ */
+-->
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="hryvinskyi_verification_code" resource="default" engine="innodb"
+           comment="One-time verification codes and link tokens, kept as keyed hashes">
+        <column xsi:type="int" name="code_id" unsigned="true" nullable="false" identity="true" comment="Code ID"/>
+        <column xsi:type="varchar" name="challenge_id" nullable="false" length="32"
+                comment="Public id the code is verified against"/>
+        <column xsi:type="varchar" name="purpose" nullable="false" length="64" comment="What the code is for"/>
+        <column xsi:type="varchar" name="subject" nullable="false" length="255" comment="Whom the code is for"/>
+        <column xsi:type="char" name="code_hash" nullable="false" length="64"
+                comment="Keyed hash of the challenge id and the code"/>
+        <column xsi:type="char" name="token_hash" nullable="true" length="64"
+                comment="Keyed hash of the purpose and the link token; null without a link token"/>
+        <column xsi:type="smallint" name="attempts" unsigned="true" nullable="false" identity="false" default="0"
+                comment="Entries counted"/>
+        <column xsi:type="smallint" name="max_attempts" unsigned="true" nullable="false" identity="false"
+                comment="Entries allowed"/>
+        <column xsi:type="datetime" name="expires_at" nullable="false" comment="Moment the code expires, UTC"/>
+        <column xsi:type="datetime" name="consumed_at" nullable="true"
+                comment="Moment the code was used, replaced or invalidated, UTC"/>
+        <column xsi:type="datetime" name="created_at" nullable="false" comment="Moment the code was issued, UTC"/>
+
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="code_id"/>
+        </constraint>
+        <constraint xsi:type="unique" referenceId="HRYVINSKYI_VERIFICATION_CODE_CHALLENGE_ID">
+            <column name="challenge_id"/>
+        </constraint>
+        <constraint xsi:type="unique" referenceId="HRYVINSKYI_VERIFICATION_CODE_TOKEN_HASH">
+            <column name="token_hash"/>
+        </constraint>
+        <index referenceId="HRYVINSKYI_VERIFICATION_CODE_PURPOSE_SUBJECT" indexType="btree">
+            <column name="purpose"/>
+            <column name="subject"/>
+        </index>
+        <index referenceId="HRYVINSKYI_VERIFICATION_CODE_EXPIRES_AT" indexType="btree">
+            <column name="expires_at"/>
+        </index>
+    </table>
+</schema>

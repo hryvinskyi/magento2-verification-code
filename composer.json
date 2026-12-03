@@ -1,0 +1,27 @@
+{
+    "name": "hryvinskyi/magento2-verification-code",
+    "description": "One-time numeric codes and one-time link tokens for Magento 2: issued for a purpose and a subject, with a lifetime and an attempt limit, stored only as keyed hashes, each accepted once; plus the keyed hasher other modules use for their own one-time secrets.",
+    "type": "magento2-module",
+    "version": "1.0.0",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Volodymyr Hryvinskyi",
+            "email": "volodymyr@hryvinskyi.com"
+        }
+    ],
+    "require": {
+        "php": "~8.1.0||~8.2.0||~8.3.0||~8.4.0||~8.5.0",
+        "hryvinskyi/magento2-clock": "^1.0",
+        "magento/framework": "*",
+        "magento/module-cron": "*"
+    },
+    "autoload": {
+        "files": [
+            "registration.php"
+        ],
+        "psr-4": {
+            "Hryvinskyi\\VerificationCode\\": ""
+        }
+    }
+}

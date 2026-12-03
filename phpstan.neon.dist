@@ -1,0 +1,18 @@
+parameters:
+    level: 10
+    phpVersion: 80100
+    paths:
+        - .
+    excludePaths:
+        - vendor (?)
+    bootstrapFiles:
+        - ../../../../vendor/autoload.php
+        - ../../../../dev/tests/integration/framework/autoload.php
+    scanFiles:
+        - Test/phpstan/generated/DateTimeImmutableFactory.stub
+        - Test/phpstan/generated/IssuedCodeInterfaceFactory.stub
+        - Test/phpstan/generated/StoredCodeFactory.stub
+        - Test/phpstan/generated/VerificationResultInterfaceFactory.stub
+    scanDirectories:
+        - ../../../../generated/code
+        - ../../../../dev/tests/integration/framework
