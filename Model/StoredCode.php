@@ -26,7 +26,8 @@ class StoredCode
      * @param int $attempts Entries counted so far
      * @param int $maxAttempts
      * @param \DateTimeImmutable $expiresAt
-     * @param \DateTimeImmutable|null $consumedAt
+     * @param \DateTimeImmutable|null $consumedAt When the code was used. The null default is needed: the compiled
+     *     object manager builds a date of its own for a null given to a parameter without one.
      */
     public function __construct(
         private readonly int $codeId,
@@ -35,7 +36,7 @@ class StoredCode
         private readonly int $attempts,
         private readonly int $maxAttempts,
         private readonly \DateTimeImmutable $expiresAt,
-        private readonly ?\DateTimeImmutable $consumedAt
+        private readonly ?\DateTimeImmutable $consumedAt = null
     ) {
     }
 

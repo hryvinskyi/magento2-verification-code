@@ -2,7 +2,7 @@
     "name": "hryvinskyi/magento2-verification-code",
     "description": "One-time numeric codes and one-time link tokens for Magento 2: issued for a purpose and a subject, with a lifetime and an attempt limit, stored only as keyed hashes, each accepted once; plus the keyed hasher other modules use for their own one-time secrets.",
     "type": "magento2-module",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "license": "MIT",
     "authors": [
         {

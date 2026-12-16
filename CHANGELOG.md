@@ -5,6 +5,12 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.1] - 2026-12-16
+
+### Fixed
+- On a store with compiled dependency injection (production mode) every code and link token was refused as already
+  used, right after it was issued. A code nobody has used is accepted again.
+
 ## [1.0.0] - 2026-12-02
 
 ### Added
